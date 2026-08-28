@@ -1,6 +1,8 @@
 package ru.practicum;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Primary;
+import org.springframework.context.annotation.Profile;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -13,7 +15,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-@Service
+@Service("StatsClientImpl")
 public class StatsClientImpl implements StatsClient {
 
     private final RestTemplate restTemplate;
@@ -21,7 +23,7 @@ public class StatsClientImpl implements StatsClient {
 
     public StatsClientImpl(
             RestTemplate restTemplate,
-            @Value("${stats.server.url:http://localhost:8081}") String serverUrl
+            @Value("${stats.server.url:http://localhost:9090}") String serverUrl
     ) {
         this.restTemplate = restTemplate;
         this.serverUrl = serverUrl;

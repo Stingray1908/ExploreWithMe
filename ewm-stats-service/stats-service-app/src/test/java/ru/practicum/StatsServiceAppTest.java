@@ -117,3 +117,4 @@ public class StatsServiceAppTest {
         statsService.saveHit(hit);
     }
 }
+
